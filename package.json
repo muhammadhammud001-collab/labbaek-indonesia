@@ -1,0 +1,10 @@
+{
+  "name": "labbaek-indonesia-website",
+  "version": "1.0.0",
+  "description": "1:1 Avenora design & animation replica tailored for PT. LABBAEK INDONESIA GROUP (Labbaek Indonesia VIP Halal Tours)",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
