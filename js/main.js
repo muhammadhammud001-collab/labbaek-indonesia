@@ -256,8 +256,8 @@
             <h2 class="section-heading split-heading">${t.faqHeading}</h2>
           </div>
           <div class="faq-wrap anim-fade">
-            ${items.map((item, idx) => `
-              <div class="faq-card ${idx === 0 ? "open" : ""}" role="button" tabindex="0" aria-expanded="${idx === 0 ? "true" : "false"}">
+            ${items.map((item) => `
+              <div class="faq-card" role="button" tabindex="0" aria-expanded="false">
                 <div class="faq-question-row">
                   <h3 class="faq-question">${item.q}</h3>
                   <div class="faq-icon" aria-hidden="true">
@@ -415,8 +415,8 @@
           </div>
 
           <div class="service-list anim-fade">
-            ${h.services.map((s, idx) => `
-              <div class="service-card-main ${idx === 2 ? "active" : ""}">
+            ${h.services.map((s) => `
+              <div class="service-card-main">
                 <div class="service-left">
                   <span class="service-number-text">${s.num}</span>
                   <div>
@@ -429,7 +429,7 @@
                     <img src="${window.asset(s.img)}" alt="${s.title}" class="service-image">
                   </div>
                   <div class="service-icon-wrapper" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                   </div>
                 </div>
               </div>
@@ -477,7 +477,7 @@
 
             <div class="choose-right">
               <div class="choose-overlay-top" aria-hidden="true"></div>
-              <div class="choose-marquee-vertical">
+              <div class="choose-marquee-vertical" id="choose-marquee-track">
                 ${doubledChoose.map(c => `
                   <div class="choose-card">
                     <div class="choose-card-top">
@@ -527,6 +527,11 @@
           <button type="button" class="slider-circle-btn" id="gallery-next" aria-label="Next gallery">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </button>
+        </div>
+        <div class="gallery-dots" id="gallery-dots" role="tablist" aria-label="Gallery slides">
+          ${h.gallerySlides.slice(0, 5).map((_, idx) => `
+            <button type="button" class="gallery-dot ${idx === 0 ? "active" : ""}" data-dot-idx="${idx}" aria-label="Slide ${idx + 1}"></button>
+          `).join("")}
         </div>
       </section>
 
@@ -628,7 +633,7 @@
       .map(d => `<div style="width:22rem;flex-shrink:0;">${renderDestinationCard(d)}</div>`).join("");
 
     return `
-      <section class="inner-hero" style="background-image:url('${window.asset(dest.heroImage)}')">
+      <section class="inner-hero hero-dest-detail" style="background-image:url('${window.asset(dest.heroImage)}')">
         <div id="navbar-slot">${renderNavbar("destination")}</div>
         <div class="container">
           <div class="inner-hero-split anim-fade">
@@ -731,7 +736,7 @@
     document.title = pp.title;
 
     return `
-      <section class="inner-hero" style="background-image:url('${window.asset("assets/images/bali-villa.jpg")}')">
+      <section class="inner-hero hero-pkg" style="background-image:url('${window.asset("assets/images/bali-villa.jpg")}')">
         <div id="navbar-slot">${renderNavbar("package")}</div>
         <div class="container">
           <div class="inner-hero-center anim-fade">
@@ -785,14 +790,13 @@
     const related = t.packages.filter(p => p.slug !== pkg.slug).slice(0, 2);
 
     return `
-      <section class="inner-hero" style="background-image:url('${window.asset(pkg.heroImage)}')">
+      <section class="inner-hero hero-pkg" style="background-image:url('${window.asset(pkg.heroImage)}')">
         <div id="navbar-slot">${renderNavbar("package")}</div>
         <div class="container">
           <div class="inner-hero-split anim-fade">
             <div class="inner-hero-split-left">
               <h1 class="inner-hero-title">${pkg.title}</h1>
               <div class="hero-btn-group">
-                ${renderPrimaryButton(pp.detailDestBtn, window.pageHref("destination/"))}
                 ${renderPrimaryButton(pp.detailWaBtn, c.whatsappUrl, "", 'target="_blank" rel="noopener"')}
               </div>
             </div>
@@ -901,7 +905,7 @@
     document.title = ap.title;
 
     return `
-      <section class="inner-hero" style="background-image:url('${window.asset("assets/images/family-highland.jpg")}')">
+      <section class="inner-hero hero-about" style="background-image:url('${window.asset("assets/images/family-highland.jpg")}')">
         <div id="navbar-slot">${renderNavbar("about")}</div>
         <div class="container">
           <div class="anim-fade">
@@ -1272,7 +1276,7 @@
       });
     }
 
-    // 4. Hero Entrance Animation (Exact Avenora IX3 timing)
+    // 4. Hero Entrance Animation + Primary Button GSAP Hover Kinetics (Exact Avenora IX3)
     if (hasGSAP) {
       const heroWord = document.getElementById("hero-wordmark");
       if (heroWord) {
@@ -1281,9 +1285,25 @@
           y: 42, opacity: 0, duration: 0.9, stagger: 0.14, delay: 0.25, ease: "power3.out"
         });
       }
+
+      if (window.matchMedia("(hover: hover)").matches) {
+        const tiltDeg = currentLang === "ar" ? 45 : -45;
+        document.querySelectorAll(".primary-button").forEach(btn => {
+          const pill = btn.querySelector(".button-arrow-pill");
+          const arrows = btn.querySelectorAll(".button-arrow");
+          btn.addEventListener("mouseenter", () => {
+            if (pill) window.gsap.to(pill, { rotate: tiltDeg, duration: 0.4, ease: "power3.out", overwrite: true });
+            if (arrows.length) window.gsap.to(arrows, { xPercent: 100, duration: 0.4, ease: "power3.out", overwrite: true });
+          });
+          btn.addEventListener("mouseleave", () => {
+            if (pill) window.gsap.to(pill, { rotate: 0, duration: 0.4, ease: "power3.out", overwrite: true });
+            if (arrows.length) window.gsap.to(arrows, { xPercent: 0, duration: 0.4, ease: "power3.out", overwrite: true });
+          });
+        });
+      }
     }
 
-    // 5. Split-Text Headings (Letter stagger in ID/LTR, Word stagger in AR/RTL to keep Arabic script connected)
+    // 5. Split-Text Headings Scroll-Scrub Reveal (Exact Avenora opacity 0.2 -> 1 scrub)
     document.querySelectorAll(".split-heading").forEach(heading => {
       const raw = heading.textContent.trim();
       if (!raw) return;
@@ -1299,14 +1319,22 @@
       }
       const pieces = heading.querySelectorAll(".gsap_split_letter");
       if (hasGSAP) {
-        window.gsap.from(pieces, {
-          yPercent: 55,
-          opacity: 0.12,
-          duration: 0.65,
-          stagger: currentLang === "ar" ? 0.045 : 0.014,
-          ease: "power3.out",
-          scrollTrigger: { trigger: heading, start: "top 88%", once: true }
-        });
+        window.gsap.fromTo(
+          pieces,
+          { opacity: 0.18, yPercent: 22 },
+          {
+            opacity: 1,
+            yPercent: 0,
+            stagger: currentLang === "ar" ? 0.08 : 0.025,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 92%",
+              end: "top 50%",
+              scrub: 0.45
+            }
+          }
+        );
       }
     });
 
@@ -1314,20 +1342,23 @@
     if (hasGSAP) {
       document.querySelectorAll(".anim-fade").forEach(el => {
         window.gsap.from(el, {
-          y: 34,
+          y: 30,
           opacity: 0,
-          duration: 0.78,
+          duration: 0.72,
           ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true }
+          scrollTrigger: { trigger: el, start: "top 90%", once: true }
         });
       });
     }
 
-    // 7. Rolling Digit Strip Counters (Exact Avenora .counter-col / .counter-strip)
+    // 7. Rolling Digit Strip Odometer Counters (Exact Avenora .counter-col / .counter-strip)
     document.querySelectorAll(".rolling-counter").forEach(counter => {
       const targetStr = counter.dataset.target || "0";
       const suffix = counter.dataset.suffix || "";
       const digitsHtml = Array.from(targetStr).map(ch => {
+        if (!/\d/.test(ch)) {
+          return `<span class="counter-static">${ch}</span>`;
+        }
         const targetDigit = parseInt(ch, 10);
         let spans = "";
         for (let n = 0; n <= 9; n++) spans += `<span>${n}</span>`;
@@ -1340,7 +1371,11 @@
         strips.forEach((strip, i) => {
           const d = parseInt(strip.dataset.digit || "0", 10);
           if (hasGSAP) {
-            window.gsap.to(strip, { y: `-${d * 1.05}em`, duration: 1.35, delay: i * 0.12, ease: "power3.out" });
+            window.gsap.fromTo(
+              strip,
+              { y: "0em" },
+              { y: `-${d * 1.05}em`, duration: 1.45, delay: i * 0.14, ease: "power3.out" }
+            );
           } else {
             strip.style.transition = "transform 1.3s cubic-bezier(0.16,1,0.3,1)";
             strip.style.transform = `translateY(-${d * 1.05}em)`;
@@ -1349,11 +1384,27 @@
       };
 
       if (hasGSAP) {
-        window.ScrollTrigger.create({ trigger: counter, start: "top 88%", once: true, onEnter: animateStrips });
+        window.ScrollTrigger.create({ trigger: counter, start: "top 92%", once: true, onEnter: animateStrips });
       } else {
         animateStrips();
       }
     });
+
+    // 7b. Why Choose Us Continuous GSAP Vertical Marquee (Exact Avenora translate3d(0, -X%, 0))
+    const chooseTrack = document.getElementById("choose-marquee-track");
+    if (chooseTrack && hasGSAP) {
+      const marqueeTween = window.gsap.to(chooseTrack, {
+        yPercent: -50,
+        duration: 20,
+        ease: "none",
+        repeat: -1
+      });
+      const chooseContainer = chooseTrack.parentElement;
+      if (chooseContainer) {
+        chooseContainer.addEventListener("mouseenter", () => marqueeTween.pause());
+        chooseContainer.addEventListener("mouseleave", () => marqueeTween.play());
+      }
+    }
 
     // 8. Hero Media Pause/Play
     const mediaBtn = document.getElementById("hero-media-toggle");
@@ -1400,7 +1451,7 @@
       });
     }
 
-    // 10. Mobile Horizontal Carousels (Destinations & Packages)
+    // 10. Mobile Horizontal Carousels (Exact 1-card full-width step)
     document.querySelectorAll("[data-carousel-prev], [data-carousel-next]").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.carouselPrev || btn.dataset.carouselNext;
@@ -1409,42 +1460,44 @@
         const isNext = btn.hasAttribute("data-carousel-next");
         const rtlMul = currentLang === "ar" ? -1 : 1;
         const dir = (isNext ? 1 : -1) * rtlMul;
-        track.scrollBy({ left: dir * track.clientWidth * 0.9, behavior: "smooth" });
+        track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
       });
     });
 
-    // 11. Curved-Arc Gallery Stage Carousel (Exact Avenora z-index 30 / 19 / 18 arc)
+    // 11. Upright Curved-Arc Gallery Stage Carousel (Exact Avenora 0deg upright arc + mobile pagination dots)
     const arcStage = document.getElementById("gallery-arc-stage");
     if (arcStage) {
       const cards = Array.from(arcStage.querySelectorAll(".gallery-arc-card"));
+      const dots = Array.from(document.querySelectorAll("#gallery-dots .gallery-dot"));
       let activeArc = 0;
       const count = cards.length;
 
       function layoutArc() {
         const isMobile = window.innerWidth <= 767;
-        const stepX = isMobile ? 225 : 352;
+        const stepX = isMobile ? 255 : 352;
         cards.forEach((card, i) => {
           let offset = i - activeArc;
           if (offset > count / 2) offset -= count;
           if (offset < -count / 2) offset += count;
           const abs = Math.abs(offset);
           const x = offset * stepX;
-          const y = abs === 0 ? -16 : abs === 1 ? 8 : 34;
-          const scale = abs === 0 ? 1 : abs === 1 ? 0.89 : 0.78;
-          const rot = offset * (isMobile ? 3.5 : 4.2);
+          const y = abs === 0 ? -14 : abs === 1 ? 10 : 32;
+          const scale = abs === 0 ? 1 : abs === 1 ? 0.86 : 0.74;
           const z = abs === 0 ? 30 : abs === 1 ? 19 : abs === 2 ? 12 : 1;
-          const op = abs > 2 ? 0 : abs === 2 ? (isMobile ? 0.25 : 0.78) : 1;
+          const op = abs > 2 ? 0 : abs === 2 ? (isMobile ? 0 : 0.42) : abs === 1 ? (isMobile ? 0.72 : 0.82) : 1;
 
           card.style.zIndex = String(z);
           card.style.opacity = String(op);
           card.style.pointerEvents = abs > 2 ? "none" : "auto";
-          card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale}) rotate(${rot}deg)`;
+          card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
           card.classList.toggle("is-center", abs === 0);
         });
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === (activeArc % Math.max(1, dots.length))));
       }
 
       layoutArc();
       cards.forEach((card, i) => card.addEventListener("click", () => { activeArc = i; layoutArc(); }));
+      dots.forEach((dot, i) => dot.addEventListener("click", () => { activeArc = i; layoutArc(); }));
       const gPrev = document.getElementById("gallery-prev");
       const gNext = document.getElementById("gallery-next");
       if (gPrev) gPrev.addEventListener("click", () => { activeArc = (activeArc - 1 + count) % count; layoutArc(); });
@@ -1456,15 +1509,20 @@
       }, 4200);
     }
 
-    // 12. Service Rows Expandable Accordion
+    // 12. Service Rows Expandable Accordion (All collapsed initially; single-open toggle on click, hover on desktop)
     const svcRows = document.querySelectorAll(".service-card-main");
     svcRows.forEach(row => {
-      const activate = () => {
+      row.addEventListener("click", () => {
+        const wasActive = row.classList.contains("active");
         svcRows.forEach(r => r.classList.remove("active"));
-        row.classList.add("active");
-      };
-      row.addEventListener("click", activate);
-      row.addEventListener("mouseenter", () => { if (window.innerWidth > 991) activate(); });
+        if (!wasActive) row.classList.add("active");
+      });
+      row.addEventListener("mouseenter", () => {
+        if (window.innerWidth > 991) {
+          svcRows.forEach(r => r.classList.remove("active"));
+          row.classList.add("active");
+        }
+      });
     });
 
     // 13. Testimonial Slider
@@ -1499,11 +1557,19 @@
       if (tPrev) tPrev.addEventListener("click", () => show(cur - 1));
     }
 
-    // 14. FAQ Accordions
-    document.querySelectorAll(".faq-card").forEach(card => {
+    // 14. FAQ Accordions (All collapsed initially; single-open accordion matching Avenora)
+    const faqCards = document.querySelectorAll(".faq-card");
+    faqCards.forEach(card => {
       const toggle = () => {
-        const isOpen = card.classList.toggle("open");
-        card.setAttribute("aria-expanded", String(isOpen));
+        const willOpen = !card.classList.contains("open");
+        faqCards.forEach(c => {
+          c.classList.remove("open");
+          c.setAttribute("aria-expanded", "false");
+        });
+        if (willOpen) {
+          card.classList.add("open");
+          card.setAttribute("aria-expanded", "true");
+        }
       };
       card.addEventListener("click", toggle);
       card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });

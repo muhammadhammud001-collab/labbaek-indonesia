@@ -344,20 +344,11 @@ html[dir="rtl"] .primary-button:hover .primay-button-text._02 {
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Exact Avenora arrow-pill tilt (-45deg LTR, +45deg RTL) */
-.primary-button:hover .button-arrow-pill {
-  transform: rotate(-45deg);
+  will-change: transform;
 }
 
 html[dir="rtl"] .button-arrow-pill .arrow-wrapper {
   transform: scaleX(-1);
-}
-
-html[dir="rtl"] .primary-button:hover .button-arrow-pill {
-  transform: rotate(45deg);
 }
 
 .arrow-wrapper {
@@ -372,12 +363,7 @@ html[dir="rtl"] .primary-button:hover .button-arrow-pill {
   flex: none;
   width: 1.3125rem;
   height: 1.3125rem;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  transform: translateX(0%);
-}
-
-.primary-button:hover .button-arrow {
-  transform: translateX(100%);
+  will-change: transform;
 }
 
 /* =========================================
@@ -501,7 +487,7 @@ html[dir="rtl"] .primary-button:hover .button-arrow-pill {
   height: 2.5625rem;
   border-radius: 0.5rem;
   background-color: var(--_color---white);
-  color: var(--_color---night);
+  color: var(--_color---blue);
   border: none;
   align-items: center;
   justify-content: center;
@@ -724,7 +710,7 @@ html[dir="rtl"] .hero-title {
   bottom: 0.85rem;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 50%;
+  border-radius: 0.65rem;
   background: var(--_color---white);
   color: var(--_color---night);
   border: none;
@@ -751,6 +737,7 @@ html[dir="rtl"] .hero-title {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 3rem;
   padding-bottom: 4.5rem;
   color: var(--_color---white);
   overflow: hidden;
@@ -1091,14 +1078,16 @@ html[dir="rtl"] .package-arrow-dark svg {
   transform: scaleX(-1);
 }
 
-.destination-card:hover .dest-arrow-circle {
-  background-color: var(--_color---blue);
-  color: var(--_color---white);
-  transform: rotate(-45deg);
-}
+@media (hover: hover) {
+  .destination-card:hover .dest-arrow-circle {
+    background-color: var(--_color---blue);
+    color: var(--_color---white);
+    transform: rotate(-45deg);
+  }
 
-html[dir="rtl"] .destination-card:hover .dest-arrow-circle {
-  transform: rotate(45deg);
+  html[dir="rtl"] .destination-card:hover .dest-arrow-circle {
+    transform: rotate(45deg);
+  }
 }
 
 .destination-right-sticky {
@@ -1159,7 +1148,7 @@ html[dir="rtl"] .blue-line {
   transform: scaleX(1);
 }
 
-/* Mobile Slider Controls (Hidden on Desktop, Shown <=479px matching Avenora) */
+/* Mobile Slider Controls (Hidden on Desktop, Shown <=767px matching Avenora) */
 .mobile-slider-controls {
   display: none;
   justify-content: center;
@@ -1292,13 +1281,15 @@ html[dir="rtl"] .package-card-content {
   transition: background-color 0.35s ease, transform 0.35s ease;
 }
 
-.package-card:hover .package-arrow-dark {
-  background-color: var(--_color---blue);
-  transform: rotate(-45deg);
-}
+@media (hover: hover) {
+  .package-card:hover .package-arrow-dark {
+    background-color: var(--_color---blue);
+    transform: rotate(-45deg);
+  }
 
-html[dir="rtl"] .package-card:hover .package-arrow-dark {
-  transform: rotate(45deg);
+  html[dir="rtl"] .package-card:hover .package-arrow-dark {
+    transform: rotate(45deg);
+  }
 }
 
 .package-card-desc {
@@ -1319,6 +1310,9 @@ html[dir="rtl"] .package-card:hover .package-arrow-dark {
 .package-price-text {
   font-weight: 600;
   color: var(--_color---white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.42);
 }
 
 .package-rating-text {
@@ -1438,6 +1432,7 @@ html[dir="rtl"] .package-card:hover .package-arrow-dark {
   height: 2.25rem;
   border-radius: 50%;
   background: var(--_color---proclein);
+  color: var(--_color---night);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1445,9 +1440,17 @@ html[dir="rtl"] .package-card:hover .package-arrow-dark {
   transition: transform 0.35s ease, background-color 0.35s ease, color 0.35s ease;
 }
 
+html[dir="rtl"] .service-icon-wrapper svg {
+  transform: scaleX(-1);
+}
+
 .service-card-main.active .service-icon-wrapper {
   background: var(--_color---blue);
   color: var(--_color---white);
+  transform: rotate(-45deg);
+}
+
+html[dir="rtl"] .service-card-main.active .service-icon-wrapper {
   transform: rotate(45deg);
 }
 
@@ -1584,16 +1587,7 @@ html[dir="rtl"] .package-card:hover .package-arrow-dark {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  animation: verticalChooseScroll 22s linear infinite;
-}
-
-.choose-right:hover .choose-marquee-vertical {
-  animation-play-state: paused;
-}
-
-@keyframes verticalChooseScroll {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-50%); }
+  will-change: transform;
 }
 
 .choose-card {
@@ -1733,6 +1727,30 @@ html[dir="rtl"] .package-card:hover .package-arrow-dark {
   align-items: center;
   gap: 0.75rem;
   margin-top: 1.25rem;
+}
+
+.gallery-dots {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.gallery-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(3, 5, 5, 0.22);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.32s ease, background-color 0.32s ease;
+}
+
+.gallery-dot.active {
+  width: 1.35rem;
+  background-color: var(--_color---blue);
 }
 
 /* Horizontal Dual-Track Marquee for Destination Detail */
@@ -3139,8 +3157,8 @@ html[dir="rtl"] .section.cta::before {
    ========================================= */
 @media (max-width: 991px) {
   .section {
-    padding-top: 4.75rem;
-    padding-bottom: 4.75rem;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
   }
 
   .section-heading {
@@ -3160,20 +3178,22 @@ html[dir="rtl"] .section.cta::before {
     display: inline-flex;
   }
 
+  /* Full-bleed edge-to-edge royal-blue mobile drawer matching Avenora */
   .navigation {
     position: absolute;
     top: calc(100% + 0.75rem);
-    left: 0;
-    right: 0;
+    left: -1rem;
+    right: -1rem;
+    width: calc(100% + 2rem);
     background-color: var(--_color---blue);
-    border-radius: 1.5rem;
-    padding: 2.5rem 1.5rem;
+    border-radius: 0;
+    padding: 1.5rem 1.2rem 2rem;
     flex-direction: column;
-    box-shadow: 0 28px 64px rgba(2, 14, 38, 0.42);
+    box-shadow: 0 24px 56px rgba(2, 14, 38, 0.36);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-14px);
-    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+    transform: translateY(-10px);
+    transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
     z-index: 1210;
   }
 
@@ -3186,14 +3206,20 @@ html[dir="rtl"] .section.cta::before {
   .nav-link-wrap {
     flex-direction: column;
     width: 100%;
-    gap: 0.65rem;
+    gap: 0.55rem;
   }
 
   .navlink {
     width: 100%;
     text-align: center;
-    padding: 0.95rem 1.25rem;
-    background: rgba(255, 255, 255, 0.16);
+    padding: 0.85rem 1.25rem;
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--_color---white);
+  }
+
+  .navlink.w--current {
+    background: var(--_color---white);
+    color: var(--_color---black);
   }
 
   .hero-wrapper {
@@ -3266,23 +3292,28 @@ html[dir="rtl"] .section.cta::before {
 
   .testimonial-slider {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
   .testimonial-photo-wrap {
-    height: 19rem;
+    height: 18rem;
   }
 
   .testimonial-nav-col {
-    flex-direction: row;
+    flex-direction: row-reverse;
     border-inline-start: none;
     border-top: 1px solid var(--_color---dawn-pink);
-    height: 4.5rem;
+    height: 4.75rem;
+    margin: 0 -1rem -1rem;
+  }
+
+  .testi-nav-btn {
+    border-radius: 0;
   }
 
   .testi-nav-btn:first-child {
     border-bottom: none;
-    border-inline-end: 1px solid var(--_color---dawn-pink);
+    border-inline-start: 1px solid var(--_color---dawn-pink);
   }
 
   .packeges-item {
@@ -3358,46 +3389,77 @@ html[dir="rtl"] .section.cta::before {
 }
 
 /* =========================================
-   LANDSCAPE MOBILE (<=767px)
+   LANDSCAPE MOBILE (<=767px — Exact Avenora)
    ========================================= */
 @media (max-width: 767px) {
+  .navbar {
+    padding-top: 1rem;
+  }
+
   .section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .section.pt-large {
     padding-top: 4rem;
-    padding-bottom: 4rem;
+  }
+
+  .section-header-center {
+    margin-bottom: 2.25rem;
   }
 
   .home-hero-area {
     min-height: auto;
-    padding-bottom: 2.5rem;
+    padding-bottom: 2rem;
   }
 
   .hero-color-shape {
-    height: 18rem;
+    height: 16rem;
   }
 
   .hero-wrapper {
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 1rem;
-    gap: 2rem;
+    margin-top: 0.75rem;
+    gap: 1.75rem;
+  }
+
+  .hero-left {
+    gap: 1.35rem;
   }
 
   .hero-right {
     max-width: 100%;
+    padding: 1.25rem 0.75rem 0.75rem;
   }
 
   .hero-heading {
-    font-size: 2.35rem;
+    font-size: 2.25rem;
     letter-spacing: -0.06rem;
   }
 
+  /* Subpage mobile hero proportions matching Avenora 1:1 */
   .inner-hero {
-    min-height: 36rem;
-    padding-bottom: 2.75rem;
+    min-height: 58svh;
+    padding-bottom: 2.5rem;
+    gap: 3.25rem;
+  }
+
+  .inner-hero.hero-dest-detail {
+    min-height: 100svh;
+  }
+
+  .inner-hero.hero-pkg {
+    min-height: 80svh;
+  }
+
+  .inner-hero.hero-about {
+    min-height: 88svh;
   }
 
   .inner-hero-title {
-    font-size: 2.85rem;
+    font-size: 2.75rem;
   }
 
   .inner-hero-split,
@@ -3405,7 +3467,11 @@ html[dir="rtl"] .section.cta::before {
   .about-route-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .section-header-split {
+    margin-bottom: 2rem;
   }
 
   .about-route-counter-box {
@@ -3413,13 +3479,13 @@ html[dir="rtl"] .section.cta::before {
   }
 
   .section-heading {
-    font-size: 2.45rem;
-    letter-spacing: -0.08rem;
+    font-size: 2.35rem;
+    letter-spacing: -0.07rem;
   }
 
   .story-top-grid {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
 
   .story-left-col {
@@ -3434,9 +3500,48 @@ html[dir="rtl"] .section.cta::before {
     height: 14rem;
   }
 
+  /* Compact centered Avenora counter cards on mobile */
+  .story-bottom-grid {
+    margin-top: 2.5rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    max-width: 19.5rem;
+    width: 100%;
+    margin-inline: auto;
+    min-height: 9.5rem;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .stat-icon-circle {
+    width: 2.75rem;
+    height: 2.75rem;
+    align-self: flex-end;
+  }
+
+  .stat-number-wrap {
+    margin-top: 0.75rem;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
   .destination-main {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 1.75rem;
+  }
+
+  .destination-left-sticky {
+    gap: 1.25rem;
+  }
+
+  .destination-left-sticky .section-subtitle {
+    display: none;
   }
 
   .destination-viewport {
@@ -3445,7 +3550,7 @@ html[dir="rtl"] .section.cta::before {
     overflow: hidden;
   }
 
-  /* Exact Avenora Mobile 1-Card Horizontal Carousel for Home Destinations & Packages */
+  /* Exact Avenora Mobile 1-Card Full-Width Carousel (Zero peeking) */
   .mobile-carousel-track {
     display: flex !important;
     flex-direction: row !important;
@@ -3453,8 +3558,8 @@ html[dir="rtl"] .section.cta::before {
     max-width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    gap: 1rem !important;
-    padding-bottom: 0.5rem;
+    gap: 0 !important;
+    padding-bottom: 0.25rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -3464,19 +3569,27 @@ html[dir="rtl"] .section.cta::before {
   }
 
   .mobile-carousel-track > * {
-    flex: 0 0 92%;
-    min-width: 0;
-    scroll-snap-align: center;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    scroll-snap-align: start;
+  }
+
+  .destination-img-wrap {
+    aspect-ratio: 4 / 3;
+    height: auto;
   }
 
   .mobile-slider-controls {
     display: flex;
   }
 
+  /* Exact Avenora Mobile Package Card: arrow overlaid top-right of image */
   .package-card {
     flex-direction: column;
-    padding: 0.75rem 0.75rem 1.35rem;
-    gap: 1rem;
+    padding: 0.65rem 0.65rem 1.15rem;
+    gap: 0.9rem;
+    position: relative;
   }
 
   .package-thumb-wrap {
@@ -3484,15 +3597,25 @@ html[dir="rtl"] .section.cta::before {
   }
 
   .package-thumb-wrap img {
-    min-height: 12.5rem;
-    max-height: 13.5rem;
+    height: 13rem;
+    min-height: 13rem;
+    max-height: 13rem;
+  }
+
+  .package-arrow-dark {
+    position: absolute;
+    top: 1.25rem;
+    inset-inline-end: 1.25rem;
+    z-index: 3;
+    background-color: rgba(2, 14, 38, 0.78);
+    backdrop-filter: blur(4px);
   }
 
   .package-card-content {
-    padding: 0.25rem 0.4rem !important;
+    padding: 0.2rem 0.35rem !important;
+    gap: 0.75rem;
   }
 
-  .story-bottom-grid,
   .service-bottom-grid,
   .destinations-grid-3,
   .season-grid-3,
@@ -3505,47 +3628,180 @@ html[dir="rtl"] .section.cta::before {
     grid-template-columns: 1fr;
   }
 
-  /* Exact Avenora Mobile Service Row (image ordered top, icon top-right) */
+  /* Exact Avenora Mobile Service Row (~112px collapsed, crisp arrow right) */
   .service-card-main {
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     gap: 1rem;
     position: relative;
-    padding: 1.25rem;
+    padding: 1.15rem 1.2rem;
+  }
+
+  .service-card-main.active {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .service-left {
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.35rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .service-number-text {
+    font-size: 1.05rem;
+  }
+
+  .service-title-text {
+    font-size: 1.25rem;
   }
 
   .service-right {
+    width: auto;
+    max-width: none;
+    justify-content: flex-end;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .service-card-main:not(.active) .service-image-wrapper {
+    display: none;
+  }
+
+  .service-card-main.active .service-right {
+    width: 100%;
     order: -1;
-    max-width: 100%;
     justify-content: space-between;
   }
 
   .service-image-wrapper {
-    max-width: 84%;
+    max-width: 100%;
   }
 
   .service-image {
-    height: 10rem;
+    height: 10.5rem;
   }
 
-  .service-icon-wrapper {
+  .service-card-main.active .service-icon-wrapper {
     position: absolute;
-    top: 1.15rem;
-    inset-inline-end: 1.15rem;
+    top: 1rem;
+    inset-inline-end: 1rem;
   }
 
-  /* Compact Curved-Arc Gallery on Mobile */
+  /* Exact Avenora Mobile Travel Experiences: 4 cards, full-width 192px image + overlaid top-right pill */
+  .service-bottom-grid .service-grid-card:nth-child(n+5) {
+    display: none;
+  }
+
+  .service-grid-card {
+    padding: 0.65rem 0.65rem 1.25rem;
+    min-height: auto;
+  }
+
+  .service-grid-top {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+
+  .service-grid-thumb {
+    width: 100%;
+    height: 12rem;
+    border-radius: var(--border-1-normal);
+  }
+
+  .card-num-pill {
+    position: absolute;
+    top: 0.75rem;
+    inset-inline-end: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.94);
+    z-index: 2;
+  }
+
+  .service-grid-bottom {
+    margin-top: 1rem;
+    padding-inline: 0.45rem;
+  }
+
+  /* Exact Avenora Mobile Why Choose Us (~185px cards, clean top/bottom fade) */
+  .choose-title-wrapper {
+    gap: 1.25rem;
+  }
+
+  .choose-title-wrapper .section-subtitle {
+    display: none;
+  }
+
+  .choose-right {
+    max-height: 37.25rem;
+  }
+
+  .choose-overlay-top,
+  .choose-overlay-bottom {
+    height: 3.25rem;
+  }
+
+  .choose-card {
+    padding: 1.25rem;
+    gap: 0.85rem;
+  }
+
+  .choose-icon-blue {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .choose-arrow-soft {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .choose-card-title {
+    font-size: 1.28rem;
+  }
+
+  .choose-card-desc {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  /* Exact Avenora Mobile Gallery: upright card + 5 pagination dots (no < > arrows) */
   .gallery-arc-stage {
-    height: 23.5rem;
+    height: 24rem;
   }
 
   .gallery-arc-card {
-    width: 15.5rem;
-    height: 20rem;
+    width: 16.5rem;
+    height: 21.5rem;
+  }
+
+  .gallery-arc-controls {
+    display: none;
+  }
+
+  .gallery-dots {
+    display: flex;
+  }
+
+  /* Exact Avenora Mobile Testimonial Card (~520px compact) */
+  .testimonial-photo-wrap {
+    height: 14rem;
+  }
+
+  .testimonial-body {
+    padding: 0.35rem 0.35rem 0.5rem;
+    gap: 1.15rem;
+  }
+
+  .testimonial-quote {
+    font-size: 1.22rem;
+    line-height: 1.42;
+  }
+
+  .testimonial-quote-secondary {
+    display: none;
   }
 
   .about-marquee-text {
@@ -3569,12 +3825,95 @@ html[dir="rtl"] .section.cta::before {
   }
 
   .section.cta {
-    min-height: 66vh;
+    min-height: 64vh;
     background-position: 75% center;
   }
 
   .section.cta::before {
     background: linear-gradient(180deg, rgba(2, 14, 38, 0.84) 0%, rgba(2, 14, 38, 0.88) 100%) !important;
+  }
+
+  /* Exact Avenora Mobile Footer (1-row nav, big left-aligned email, 1-row socials, inline newsletter) */
+  .section.footer {
+    padding-top: 3.75rem;
+  }
+
+  .footer-main {
+    align-items: flex-start;
+    text-align: start;
+    gap: 1.85rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .footer-navigation {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    gap: 0.4rem;
+  }
+
+  .footer-navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .footer-link {
+    background-color: var(--_color---mirage);
+    padding: 0.55rem 0.9rem;
+    font-size: 0.86rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .email-address {
+    font-size: clamp(1.75rem, 8.2vw, 2.5rem);
+    line-height: 1.12;
+    color: rgba(255, 255, 255, 0.88);
+    text-align: start;
+    word-break: break-all;
+  }
+
+  .footer-social-block {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .social-icon-link {
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .footer-contact-wrapper {
+    max-width: 100%;
+    align-items: flex-start;
+  }
+
+  .footer-form {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.3rem;
+    border-radius: var(--border-full);
+    gap: 0.45rem;
+  }
+
+  .footer-email-input {
+    padding-inline: 1rem 0.5rem;
+    height: 2.85rem;
+    font-size: 0.9rem;
+    text-align: start;
+  }
+
+  .submit-button.footer {
+    padding: 0.72rem 1.35rem;
+    font-size: 0.9rem;
+    flex-shrink: 0;
   }
 }
 
@@ -3591,12 +3930,21 @@ html[dir="rtl"] .section.cta::before {
   }
 
   .nav-brand {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
+  }
+
+  .nav-actions-right {
+    gap: 0.4rem;
+  }
+
+  .lang-switcher {
+    padding: 0.18rem;
+    gap: 0.12rem;
   }
 
   .lang-btn {
-    font-size: 0.76rem;
-    padding: 0.38rem 0.56rem;
+    font-size: 0.72rem;
+    padding: 0.34rem 0.48rem;
   }
 
   .hero-color-shape {
@@ -3604,7 +3952,7 @@ html[dir="rtl"] .section.cta::before {
   }
 
   .hero-title-wrapper {
-    margin-block: 1.75rem 0.85rem;
+    margin-block: 1.25rem 0.65rem;
   }
 
   .hero-title {
@@ -3622,16 +3970,11 @@ html[dir="rtl"] .section.cta::before {
   }
 
   .hero-media-box {
-    height: 15.5rem;
-  }
-
-  .inner-hero {
-    min-height: 31rem;
-    padding-bottom: 2.25rem;
+    height: 16.5rem;
   }
 
   .inner-hero-title {
-    font-size: 2.3rem;
+    font-size: 2.25rem;
   }
 
   .section-heading {
@@ -3645,11 +3988,6 @@ html[dir="rtl"] .section.cta::before {
 
   .rolling-counter {
     font-size: 2.75rem;
-  }
-
-  .stat-card {
-    min-height: 12.5rem;
-    padding: 1.5rem;
   }
 
   .button-item-main {
@@ -3695,50 +4033,24 @@ html[dir="rtl"] .section.cta::before {
     height: 13.5rem;
   }
 
-  .testimonial-photo-wrap {
-    height: 14rem;
-  }
-
-  .testimonial-quote {
-    font-size: 1.25rem;
-  }
-
   .faq-card {
-    padding: 1.15rem 1.2rem;
+    padding: 1.1rem 1.15rem;
     border-radius: 1rem;
   }
 
   .faq-question {
-    font-size: 1.08rem;
-  }
-
-  .footer-navigation {
-    border-radius: 1.35rem;
-    padding: 0.5rem;
-  }
-
-  .footer-link {
-    padding: 0.52rem 0.82rem;
-    font-size: 0.88rem;
-  }
-
-  .footer-form {
-    flex-direction: column;
-    border-radius: 1.25rem;
-    padding: 0.55rem;
-  }
-
-  .footer-email-input {
-    padding-block: 0.65rem;
-    text-align: center;
+    font-size: 1.05rem;
   }
 
   .copyright-wrapper {
     justify-content: center;
     text-align: center;
+    padding-block: 1.35rem;
+    font-size: 0.84rem;
   }
 
   .footer-legal-links {
     justify-content: center;
+    gap: 0.85rem;
   }
 }
